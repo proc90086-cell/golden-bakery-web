@@ -3,10 +3,14 @@
 Aplicativo web en **PHP + MySQL** para registrar, consultar, editar y eliminar pedidos de minitortas.
 Estilo basado en la guía de Figma "trabajo de la unidad 2" (colores #C8952C, #E9617F, #FFF8EE; tipografías Fraunces y Poppins).
 
+**Página pública** (`index.php` + `sitio.css` + `img/`): el diseño de Figma (inicio, nosotros, productos, galería con filtros, cómo pedir y contacto). El formulario **Haz tu pedido** guarda el pedido en la base de datos y abre WhatsApp con el resumen.
+
+**Panel de administración** (CRUD, estilo simple con `estilos.css`):
+
 | Operación | Archivo | Cómo se usa |
 |---|---|---|
-| Registrar (Create) | `pedido.php` | Botón **+ Nuevo pedido** |
-| Consultar (Read) | `index.php` | Lista, buscador y filtro por estado |
+| Registrar (Create) | `pedido.php` (o el formulario de `index.php`) | Botón **+ Nuevo pedido** |
+| Consultar (Read) | `admin.php` | Lista, buscador y filtro por estado |
 | Editar (Update) | `pedido.php?id=N` | Botón **Editar** |
 | Eliminar (Delete) | `eliminar.php` | Botón **Eliminar** (pide confirmación) |
 

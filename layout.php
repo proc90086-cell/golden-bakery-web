@@ -14,7 +14,8 @@ function cabecera(string $titulo): void
   <div class="contenedor barra">
     <a class="marca" href="index.php">Golden Bakery</a>
     <nav>
-      <a href="index.php">Pedidos</a>
+      <a href="index.php">Ver sitio</a>
+      <a href="admin.php">Pedidos</a>
       <a class="btn btn-primario btn-chico" href="pedido.php">+ Nuevo pedido</a>
     </nav>
   </div>

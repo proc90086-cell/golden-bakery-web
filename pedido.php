@@ -15,7 +15,7 @@ if ($id) {
     $st = db()->prepare('SELECT * FROM pedidos WHERE id = ?');
     $st->execute([$id]);
     $fila = $st->fetch();
-    if (!$fila) { flash('El pedido no existe o ya fue eliminado.'); header('Location: index.php'); exit; }
+    if (!$fila) { flash('El pedido no existe o ya fue eliminado.'); header('Location: admin.php'); exit; }
     $pedido = $fila;
 }
 
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $st->execute($datos);
             flash('Pedido #' . db()->lastInsertId() . ' registrado correctamente.');
         }
-        header('Location: index.php');
+        header('Location: admin.php');
         exit;
     }
 }
@@ -127,7 +127,7 @@ cabecera($id ? "Editar pedido #$id" : 'Nuevo pedido');
 
   <div class="botones">
     <button class="btn btn-primario" type="submit"><?= $id ? 'Guardar cambios' : 'Registrar pedido' ?></button>
-    <a class="btn btn-secundario" href="index.php">Cancelar</a>
+    <a class="btn btn-secundario" href="admin.php">Cancelar</a>
   </div>
 </form>
 <?php pie();
