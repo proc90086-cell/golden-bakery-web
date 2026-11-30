@@ -81,7 +81,7 @@ cabecera($id ? "Editar pedido #$id" : 'Nuevo pedido');
       <?php campo_error($errores, 'cliente'); ?>
     </label>
     <label>Teléfono / WhatsApp
-      <input name="telefono" value="<?= e($pedido['telefono']) ?>" placeholder="Ej.: 933124242" maxlength="20" inputmode="tel" required>
+      <input name="telefono" value="<?= e($pedido['telefono']) ?>" placeholder="Ej.: 954531249" maxlength="20" inputmode="tel" required>
       <?php campo_error($errores, 'telefono'); ?>
     </label>
   </div>

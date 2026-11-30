@@ -2,7 +2,7 @@
 /* Página pública (diseño de Figma). El formulario "Haz tu pedido" REGISTRA en la base de datos. */
 require __DIR__ . '/db.php';
 
-const WHATSAPP = '51933124242';
+const WHATSAPP = '51954531249';
 
 $galeria = [   // [imagen, título, categoría] en el mismo orden que el diseño
     ['hero-01-gatitos.jpg', 'Gatitos enamorados', 'Cumpleaños'],
@@ -179,7 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <p class="etiqueta">Contacto</p>
       <h2>Haz tu pedido</h2>
       <p>Completa el formulario y se abrirá WhatsApp con tu pedido listo para enviar.</p>
-      <div class="info"><span>WhatsApp</span><strong>+51 933124242</strong></div>
+      <div class="info"><span>WhatsApp</span><strong>+51 954531249</strong></div>
       <div class="info"><span>Ubicación</span><strong>Huánuco, Perú</strong></div>
       <div class="info"><span>Horario</span><strong>Consulta disponibilidad por WhatsApp</strong></div>
     </div>
@@ -195,7 +195,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <?php endif; ?>
       <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
       <label>Tu nombre<input name="cliente" value="<?= e($f['cliente']) ?>" placeholder="Escribe tu nombre" required maxlength="100"></label>
-      <label>Tu celular (WhatsApp)<input name="telefono" value="<?= e($f['telefono']) ?>" placeholder="Ej.: 933124242" required inputmode="tel" maxlength="20"></label>
+      <label>Tu celular (WhatsApp)<input name="telefono" value="<?= e($f['telefono']) ?>" placeholder="Ej.: 954531249" required inputmode="tel" maxlength="20"></label>
       <label>¿Qué celebras?
         <select name="celebracion">
           <?php foreach (CELEBRACIONES as $c): ?><option <?= $f['celebracion'] === $c ? 'selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?>
