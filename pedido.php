@@ -1,6 +1,7 @@
 <?php
 /* REGISTRAR (sin id) y EDITAR (con ?id=) un pedido */
-require __DIR__ . '/db.php';
+require __DIR__ . '/auth.php';
+requiere_login();   // solo jefes con sesión iniciada
 require __DIR__ . '/layout.php';
 
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);

@@ -52,3 +52,5 @@ input, select, textarea { padding: 6px; border: 1px solid #ccc; border-radius: 4
 .pie { margin-top: 24px; padding: 12px; text-align: center; color: #777; font-size: 13px; border-top: 1px solid #ddd; }
 
 @media (max-width: 640px) { .fila, .fila-3 { grid-template-columns: 1fr; } }
+
+.usuario { margin-left: 12px; color: #777; font-size: 13px; }

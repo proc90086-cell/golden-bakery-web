@@ -15,8 +15,12 @@ function cabecera(string $titulo): void
     <a class="marca" href="index.php">Golden Bakery</a>
     <nav>
       <a href="index.php">Ver sitio</a>
-      <a href="admin.php">Pedidos</a>
+      <a href="admin.php">Registro de pedidos</a>
       <a class="btn btn-primario btn-chico" href="pedido.php">+ Nuevo pedido</a>
+      <?php if (function_exists('jefe') && jefe()): ?>
+        <span class="usuario"><?= e(jefe()['usuario']) ?></span>
+        <a href="logout.php">Cerrar sesión</a>
+      <?php endif; ?>
     </nav>
   </div>
 </header>

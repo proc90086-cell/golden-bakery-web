@@ -1,5 +1,6 @@
 <?php
-require __DIR__ . '/db.php';
+require __DIR__ . '/auth.php';
+requiere_login();   // solo jefes con sesión iniciada
 require __DIR__ . '/layout.php';
 
 /* CONSULTAR: lista con búsqueda y filtro por estado */
@@ -32,12 +33,13 @@ try {
     $error = 'No se pudo conectar con la base de datos. Revisa las variables DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS y DB_SSL. Detalle: ' . $ex->getMessage();
 }
 
-cabecera('Panel de pedidos');
+cabecera('Registro de pedidos');
 ?>
 <section class="titulo-seccion">
   <p class="etiqueta">Sistema de pedidos</p>
-  <h1>Pedidos de minitortas</h1>
-  <p class="bajada">Registra, consulta, edita y elimina los pedidos de tus clientes. Los datos se guardan en la base de datos en la nube.</p>
+  <h1>Registro de pedidos</h1>
+  <p class="bajada">Bienvenido, <?= e(jefe()['nombre']) ?>. Aquí ves todos los pedidos que llegan desde la página web.
+    Base de datos: <strong><?= e(env('DB_NAME', 'golden_bakery')) ?></strong> en <strong><?= e(env('DB_HOST', 'localhost')) ?></strong><?= env('DB_HOST') ? '' : ' (XAMPP)' ?>.</p>
 </section>
 
 <?php if ($error): ?>
