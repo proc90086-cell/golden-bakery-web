@@ -77,6 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <a href="#disenos">Diseños</a>
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#contacto">Contacto</a>
+      <a class="pestana-login" href="<?= isset($_SESSION['jefe']) ? 'admin.php' : 'login.php' ?>"><?= isset($_SESSION['jefe']) ? 'Registro de pedidos' : 'Iniciar sesión' ?></a>
     </div>
   </nav>
 </header>
@@ -210,7 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <footer class="pie">
   Golden Bakery · Minitortas personalizadas · Huánuco, Perú · © <?= date('Y') ?>
-  · <a href="admin.php">Administrar pedidos</a>
+  · <a href="login.php">Acceso para jefes</a>
 </footer>
 
 <dialog id="visor" class="visor">

@@ -113,13 +113,21 @@ h1 { font-size: 56px; line-height: 62px; }
 .aviso.ok { background: #eef7e6; color: #3f5a1e; }
 .aviso.error { background: #fdeef1; color: #8a1f38; }
 
+/* Iniciar sesión */
+.pestana-login { padding: 6px 16px; border: 1px solid var(--principal); border-radius: 999px; }
+.pestana-login:hover { background: var(--principal); color: var(--blanco) !important; }
+.login { display: grid; place-items: center; min-height: 60vh; }
+.login .formulario { width: min(440px, 100%); flex: none; }
+.titulo-login { display: grid; gap: 8px; margin-bottom: 4px; }
+.titulo-login p:last-child { color: var(--texto-suave); }
+
 /* Pie */
 .pie { background: var(--texto); color: var(--crema); text-align: center; padding: 28px 20px; font-size: 14px; line-height: 22px; }
 .pie a { color: var(--crema); }
 
 /* Celular (diseño Móvil 390) */
 @media (max-width: 980px) {
-  .menu { display: none; }
+  .menu a:not(.pestana-login) { display: none; }
   .inicio, .nosotros, .contacto { flex-direction: column; align-items: stretch; }
   .contacto-datos { flex: none; }
   .collage { flex: none; width: 520px; margin: 0 auto; height: 400px; transform: scale(.85); transform-origin: top center; }
