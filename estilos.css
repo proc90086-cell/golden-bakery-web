@@ -1,0 +1,127 @@
+/* Paleta y tipografía tomadas de la guía de estilos de Figma (Golden Bakery) */
+:root {
+  --principal: #C8952C;
+  --principal-oscuro: #8C6316;
+  --acento: #E9617F;
+  --crema: #FFF8EE;
+  --blanco: #FFFFFF;
+  --texto: #3A2A1F;
+  --texto-suave: #6F5A4A;
+  --borde: #EFE3CF;
+  --radio: 14px;
+  --sombra: 0 6px 20px rgba(58, 42, 31, .06);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--texto);
+  font: 400 16px/1.6 "Poppins", system-ui, sans-serif;
+}
+h1, .marca { font-family: "Fraunces", Georgia, serif; font-weight: 600; }
+a { color: var(--principal-oscuro); }
+
+.contenedor { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+/* Encabezado */
+.encabezado { background: var(--blanco); border-bottom: 1px solid var(--borde); position: sticky; top: 0; z-index: 5; }
+.barra { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 16px; }
+.marca { font-size: 24px; color: var(--principal-oscuro); text-decoration: none; }
+nav { display: flex; align-items: center; gap: 24px; }
+nav a:not(.btn) { color: var(--texto); text-decoration: none; font-weight: 500; }
+
+/* Títulos de sección */
+.titulo-seccion { padding: 48px 0 24px; }
+.etiqueta { margin: 0; text-transform: uppercase; letter-spacing: .12em; font-size: 13px; font-weight: 600; color: var(--acento); }
+h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.15; margin: 8px 0 10px; }
+.bajada { margin: 0; color: var(--texto-suave); max-width: 640px; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 13px 26px; border-radius: 999px; border: 2px solid transparent;
+  font: 600 16px "Poppins", sans-serif; text-decoration: none; cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primario { background: var(--principal); color: var(--blanco); }
+.btn-primario:hover { background: var(--principal-oscuro); }
+.btn-secundario { background: var(--blanco); color: var(--principal-oscuro); border-color: var(--principal); }
+.btn-secundario:hover { background: var(--crema); }
+.btn-peligro { background: var(--blanco); color: #B3324F; border-color: #F2B8C4; }
+.btn-peligro:hover { background: #FDEEF1; }
+.btn-chico { padding: 7px 14px; font-size: 14px; }
+.enlace { font-weight: 500; }
+
+/* Avisos */
+.aviso { margin-top: 24px; padding: 14px 18px; border-radius: var(--radio); background: #F3F8EC; border: 1px solid #CFE3B8; color: #3F5A1E; }
+.aviso-error { background: #FDEEF1; border-color: #F2B8C4; color: #8A1F38; word-break: break-word; }
+
+/* Resumen por estado */
+.resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.dato {
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 16px 18px; text-decoration: none; color: var(--texto); box-shadow: var(--sombra);
+}
+.dato strong { display: block; font: 600 28px "Fraunces", serif; color: var(--principal-oscuro); }
+.dato span { color: var(--texto-suave); font-size: 14px; }
+.dato.activo { border-color: var(--principal); outline: 2px solid var(--principal); }
+
+/* Filtros */
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
+.filtros input { flex: 1 1 280px; }
+
+input, select, textarea {
+  width: 100%; padding: 12px 15px; border: 1px solid var(--borde); border-radius: 10px;
+  background: var(--blanco); color: var(--texto); font: 400 16px "Poppins", sans-serif;
+}
+.filtros select { width: auto; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--principal); border-color: var(--principal); }
+
+/* Tabla */
+.tabla-envoltura { background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabla th { text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-suave); background: #FBF4E8; padding: 12px 14px; }
+.tabla td { padding: 14px; border-top: 1px solid var(--borde); vertical-align: top; }
+.tabla small { display: block; color: var(--texto-suave); font-size: 13px; }
+.num { text-align: right; white-space: nowrap; }
+.acciones { white-space: nowrap; text-align: right; }
+.acciones form { display: inline; }
+
+.estado { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.estado-pendiente { background: #FFF1D6; color: #8C6316; }
+.estado-en-preparacion { background: #FDE4EA; color: #B3324F; }
+.estado-entregado { background: #E6F2DA; color: #3F5A1E; }
+.estado-cancelado { background: #EEE; color: #666; }
+
+.vacio { background: var(--blanco); border: 1px dashed var(--principal); border-radius: var(--radio); padding: 40px; text-align: center; }
+.nota { color: var(--texto-suave); font-size: 14px; }
+
+/* Formulario */
+.formulario {
+  background: var(--blanco); border: 1px solid var(--borde); border-radius: 20px; box-shadow: var(--sombra);
+  padding: 32px; max-width: 760px; display: grid; gap: 18px; margin-bottom: 48px;
+}
+.formulario label { display: grid; gap: 6px; font-weight: 500; font-size: 15px; }
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.fila-3 { grid-template-columns: repeat(3, 1fr); }
+.error { margin: 0; color: #B3324F; font-size: 13px; font-weight: 400; }
+.botones { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.pie { margin-top: 56px; padding: 26px 20px; text-align: center; color: var(--texto-suave); border-top: 1px solid var(--borde); background: var(--blanco); font-size: 14px; }
+
+/* Celular (diseño Móvil 390 de Figma) */
+@media (max-width: 760px) {
+  nav a:not(.btn) { display: none; }
+  .resumen { grid-template-columns: repeat(2, 1fr); }
+  .fila, .fila-3 { grid-template-columns: 1fr; }
+  .formulario { padding: 22px; }
+  .tabla thead { display: none; }
+  .tabla, .tabla tbody, .tabla tr, .tabla td { display: block; width: 100%; }
+  .tabla tr { border-top: 1px solid var(--borde); padding: 10px 4px; }
+  .tabla td { border: 0; padding: 4px 14px; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
+  .tabla td::before { content: attr(data-label); font-weight: 600; color: var(--texto-suave); text-align: left; }
+  .tabla td.acciones { justify-content: flex-end; padding-top: 10px; }
+  .tabla td.acciones::before { content: none; }
+}
