@@ -37,7 +37,15 @@ function db(): PDO
             $opts[PDO::MYSQL_ATTR_SSL_CA] = env('DB_SSL_CA', '/etc/ssl/certs/ca-certificates.crt');
             $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
         }
-        $pdo = new PDO($dsn, env('DB_USER', 'root'), env('DB_PASS', ''), $opts);
+        try {
+            $pdo = new PDO($dsn, env('DB_USER', 'root'), env('DB_PASS', ''), $opts);
+        } catch (PDOException $ex) {
+            // 1049 = la base no existe (ej. XAMPP recién instalado): se crea y se vuelve a conectar
+            if ((int)($ex->errorInfo[1] ?? 0) !== 1049 && !str_contains($ex->getMessage(), '[1049]')) throw $ex;
+            $srv = new PDO("mysql:host=$host;port=$port;charset=utf8mb4", env('DB_USER', 'root'), env('DB_PASS', ''), $opts);
+            $srv->exec("CREATE DATABASE IF NOT EXISTS `$name` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            $pdo = new PDO($dsn, env('DB_USER', 'root'), env('DB_PASS', ''), $opts);
+        }
     }
 
     crear_tabla($pdo);
