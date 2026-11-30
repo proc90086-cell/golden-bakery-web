@@ -46,6 +46,14 @@ cabecera('Registro de pedidos');
   <div class="aviso aviso-error"><?= e($error) ?></div>
 <?php else: ?>
 
+<?php if (!env('DB_HOST')): /* solo en XAMPP */ ?>
+<form class="sincronizar" method="post" action="sincronizar.php">
+  <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
+  <button class="btn btn-primario" type="submit">⟳ Traer pedidos de la página web</button>
+  <span class="nota">Copia a esta base de XAMPP los pedidos hechos en golden-bakery-pedidos.onrender.com</span>
+</form>
+<?php endif; ?>
+
 <div class="resumen">
   <?php foreach ($resumen as $est => $n): ?>
     <a class="dato <?= $estado === $est ? 'activo' : '' ?>" href="?estado=<?= urlencode($est) ?>">
@@ -83,7 +91,7 @@ cabecera('Registro de pedidos');
     <tbody>
     <?php foreach ($pedidos as $r): ?>
       <tr>
-        <td data-label="#"><?= (int)$r['id'] ?></td>
+        <td data-label="#"><?= (int)$r['id'] ?><?php if (!empty($r['id_nube'])): ?><small>Web</small><?php endif; ?></td>
         <td data-label="Cliente"><div><strong><?= e($r['cliente']) ?></strong><small><?= e($r['telefono']) ?></small></div></td>
         <td data-label="Producto"><?= e($r['producto']) ?></td>
         <td data-label="Celebración"><div><?= e($r['celebracion']) ?><?php if ($r['tema']): ?><small><?= e($r['tema']) ?></small><?php endif; ?></div></td>
