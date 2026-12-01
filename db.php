@@ -74,7 +74,29 @@ function crear_tabla(PDO $pdo): void
 
 /* ---------- utilidades comunes ---------- */
 
-const PRODUCTOS    = ['Minitorta personalizada', 'Cupcakes decorados', 'Combo de celebración'];
+/* Catálogo: nombre => [precio en soles, detalle]. Precios accesibles para Huánuco. */
+const CATALOGO = [
+    'Bento cake'                    => [25, 'Mini torta de 10 cm en cajita, 2 a 3 porciones, con frase corta.'],
+    'Minitorta personalizada'       => [35, 'Torta de 12 cm, 4 a 6 porciones, con colores y mensaje a tu elección.'],
+    'Minitorta con personaje'       => [45, 'Torta de 12 cm, 6 porciones, con personaje o topper temático.'],
+    'Torta mediana personalizada'   => [80, 'Torta de 18 cm, 12 a 15 porciones, ideal para la fiesta.'],
+    'Torta grande personalizada'    => [120, 'Torta de 24 cm, 25 a 30 porciones, para eventos grandes.'],
+    'Cupcakes decorados'            => [30, 'Caja de 6 cupcakes con crema y decoración a juego.'],
+    'Cupcakes decorados x12'        => [55, 'Caja de 12 cupcakes decorados para compartir.'],
+    'Galletas decoradas'            => [18, 'Caja de 6 galletas de mantequilla decoradas con glasé.'],
+    'Cake pops'                     => [24, 'Caja de 6 cake pops de chocolate decorados.'],
+    'Brownies decorados'            => [20, 'Caja de 6 brownies de chocolate con toppings.'],
+    'Box sorpresa'                  => [45, 'Bento cake + 4 cupcakes + tarjeta, listo para regalar.'],
+    'Combo de celebración'          => [60, 'Minitorta personalizada + 6 cupcakes a juego.'],
+];
+const PRODUCTOS    = ['Bento cake', 'Minitorta personalizada', 'Minitorta con personaje', 'Torta mediana personalizada',
+                      'Torta grande personalizada', 'Cupcakes decorados', 'Cupcakes decorados x12', 'Galletas decoradas',
+                      'Cake pops', 'Brownies decorados', 'Box sorpresa', 'Combo de celebración'];
+
+function precio_de(string $producto): float
+{
+    return (float)(CATALOGO[$producto][0] ?? 0);
+}
 const CELEBRACIONES = ['Cumpleaños', 'Aniversario', 'Graduación', 'Personajes', 'Otro'];
 const ESTADOS      = ['Pendiente', 'En preparación', 'Entregado', 'Cancelado'];
 

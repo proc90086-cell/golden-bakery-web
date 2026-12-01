@@ -19,7 +19,7 @@ $galeria = [   // [imagen, título, categoría] en el mismo orden que el diseño
     ['g12-meme.jpg', 'Meme de cumpleaños', 'Cumpleaños'],
 ];
 
-$f = ['cliente' => '', 'telefono' => '', 'celebracion' => 'Cumpleaños', 'tema' => '', 'fecha_entrega' => '', 'mensaje' => ''];
+$f = ['cliente' => '', 'telefono' => '', 'producto' => 'Minitorta personalizada', 'celebracion' => 'Cumpleaños', 'tema' => '', 'fecha_entrega' => '', 'mensaje' => ''];
 $errores = [];
 $whatsapp_url = null;
 
@@ -29,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (mb_strlen($f['cliente']) < 2)                          $errores[] = 'Escribe tu nombre.';
     if (!preg_match('/^\+?[0-9 ]{6,15}$/', $f['telefono']))     $errores[] = 'Escribe un número de celular válido.';
+    if (!isset(CATALOGO[$f['producto']]))                       $errores[] = 'Elige un producto.';
     if (!in_array($f['celebracion'], CELEBRACIONES, true))      $errores[] = 'Elige qué celebras.';
     $d = DateTime::createFromFormat('Y-m-d', $f['fecha_entrega']);
     if (!$d || $d->format('Y-m-d') !== $f['fecha_entrega'])     $errores[] = 'Elige la fecha de entrega.';
@@ -36,11 +37,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errores) {
         try {
             $st = db()->prepare('INSERT INTO pedidos (cliente, telefono, producto, celebracion, tema, fecha_entrega, mensaje, precio, estado)
-                                 VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)');
-            $st->execute([$f['cliente'], $f['telefono'], PRODUCTOS[0], $f['celebracion'],
-                          $f['tema'] ?: null, $f['fecha_entrega'], $f['mensaje'] ?: null, 'Pendiente']);
+                                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+            $precio = precio_de($f['producto']);
+            $st->execute([$f['cliente'], $f['telefono'], $f['producto'], $f['celebracion'],
+                          $f['tema'] ?: null, $f['fecha_entrega'], $f['mensaje'] ?: null, $precio, 'Pendiente']);
             $n = db()->lastInsertId();
             $texto = "Hola Golden Bakery, soy {$f['cliente']}. Pedido #$n:\n"
+                   . "- Producto: {$f['producto']} (S/ " . number_format($precio, 2) . ")\n"
                    . "- Celebración: {$f['celebracion']}\n"
                    . ($f['tema'] ? "- Personaje o tema: {$f['tema']}\n" : '')
                    . '- Fecha de entrega: ' . $d->format('d/m/Y') . "\n"
@@ -48,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $whatsapp_url = 'https://wa.me/' . WHATSAPP . '?text=' . rawurlencode($texto);
             $f = array_map(fn() => '', $f);
             $f['celebracion'] = 'Cumpleaños';
+            $f['producto'] = 'Minitorta personalizada';
         } catch (PDOException $ex) {
             $errores[] = 'No pudimos guardar tu pedido en este momento. Escríbenos por WhatsApp.';
         }
@@ -125,11 +129,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <h2>Lo que puedes pedir</h2>
       <p>Desde una minitorta para una cena especial hasta un combo completo para toda la fiesta.</p>
     </div>
-    <div class="tarjetas">
-      <article class="tarjeta"><img src="img/insignia-1.svg" width="44" height="44" alt=""><h3>Minitortas personalizadas</h3><p>Diseños temáticos con personajes, frases y colores a tu elección. Perfectas para regalar.</p></article>
-      <article class="tarjeta"><img src="img/insignia-2.svg" width="44" height="44" alt=""><h3>Cupcakes decorados</h3><p>Con crema y decoración a juego con tu minitorta, o solos para fiestas pequeñas.</p></article>
-      <article class="tarjeta"><img src="img/insignia-3.svg" width="44" height="44" alt=""><h3>Combos de celebración</h3><p>Una minitorta y cupcakes a juego, pensados para cumpleaños, aniversarios y graduaciones.</p></article>
+    <div class="catalogo">
+      <?php $n = 0; foreach (CATALOGO as $nombre => [$precio, $detalle]): $n++; ?>
+        <article class="tarjeta producto">
+          <img src="img/insignia-<?= ($n - 1) % 3 + 1 ?>.svg" width="44" height="44" alt="">
+          <h3><?= e($nombre) ?></h3>
+          <p><?= e($detalle) ?></p>
+          <div class="producto-pie">
+            <span class="precio">S/ <?= number_format($precio, 2) ?></span>
+            <a class="btn btn-secundario btn-pedir" href="#contacto" data-producto="<?= e($nombre) ?>">Pedir</a>
+          </div>
+        </article>
+      <?php endforeach; ?>
     </div>
+    <p class="nota-precios">Precios referenciales por unidad o caja. Diseños con más detalle pueden variar; te confirmamos el precio final por WhatsApp.</p>
+  </div>
   </div>
 </section>
 
@@ -196,6 +210,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
       <label>Tu nombre<input name="cliente" value="<?= e($f['cliente']) ?>" placeholder="Escribe tu nombre" required maxlength="100"></label>
       <label>Tu celular (WhatsApp)<input name="telefono" value="<?= e($f['telefono']) ?>" placeholder="Ej.: 954531249" required inputmode="tel" maxlength="20"></label>
+      <label>Producto
+        <select name="producto" id="producto">
+          <?php foreach (CATALOGO as $nombre => [$precio]): ?>
+            <option value="<?= e($nombre) ?>" <?= $f['producto'] === $nombre ? 'selected' : '' ?>><?= e($nombre) ?> — S/ <?= number_format($precio, 2) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </label>
       <label>¿Qué celebras?
         <select name="celebracion">
           <?php foreach (CELEBRACIONES as $c): ?><option <?= $f['celebracion'] === $c ? 'selected' : '' ?>><?= e($c) ?></option><?php endforeach; ?>
@@ -221,6 +242,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </dialog>
 
 <script>
+// Botón "Pedir" de cada producto: lo deja elegido en el formulario
+document.querySelectorAll('.btn-pedir').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('producto').value = b.dataset.producto;
+}));
 // Filtros de la galería
 document.querySelectorAll('.filtro').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.filtro').forEach(x => x.classList.toggle('activo', x === b));

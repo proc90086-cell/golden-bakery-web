@@ -6,9 +6,9 @@ require __DIR__ . '/layout.php';
 
 $id = (int)($_GET['id'] ?? $_POST['id'] ?? 0);
 $pedido = [
-    'cliente' => '', 'telefono' => '', 'producto' => PRODUCTOS[0], 'celebracion' => CELEBRACIONES[0],
+    'cliente' => '', 'telefono' => '', 'producto' => PRODUCTOS[1], 'celebracion' => CELEBRACIONES[0],
     'tema' => '', 'fecha_entrega' => date('Y-m-d', strtotime('+3 days')), 'mensaje' => '',
-    'precio' => '', 'estado' => 'Pendiente',
+    'precio' => precio_de(PRODUCTOS[1]), 'estado' => 'Pendiente',
 ];
 $errores = [];
 
@@ -88,8 +88,8 @@ cabecera($id ? "Editar pedido #$id" : 'Nuevo pedido');
 
   <div class="fila">
     <label>Producto
-      <select name="producto">
-        <?php foreach (PRODUCTOS as $o): ?><option <?= $pedido['producto'] === $o ? 'selected' : '' ?>><?= e($o) ?></option><?php endforeach; ?>
+      <select name="producto" id="producto">
+        <?php foreach (PRODUCTOS as $o): ?><option value="<?= e($o) ?>" data-precio="<?= precio_de($o) ?>" <?= $pedido['producto'] === $o ? 'selected' : '' ?>><?= e($o) ?> — S/ <?= number_format(precio_de($o), 2) ?></option><?php endforeach; ?>
       </select>
       <?php campo_error($errores, 'producto'); ?>
     </label>
@@ -111,7 +111,7 @@ cabecera($id ? "Editar pedido #$id" : 'Nuevo pedido');
       <?php campo_error($errores, 'fecha_entrega'); ?>
     </label>
     <label>Precio (S/)
-      <input type="number" name="precio" value="<?= e((string)$pedido['precio']) ?>" min="0" step="0.50" placeholder="45.00" required>
+      <input type="number" name="precio" id="precio" value="<?= e((string)$pedido['precio']) ?>" min="0" step="0.50" placeholder="45.00" required>
       <?php campo_error($errores, 'precio'); ?>
     </label>
     <label>Estado
@@ -131,4 +131,10 @@ cabecera($id ? "Editar pedido #$id" : 'Nuevo pedido');
     <a class="btn btn-secundario" href="admin.php">Cancelar</a>
   </div>
 </form>
+<script>
+// Al cambiar el producto se pone su precio (se puede ajustar a mano si el diseño es especial)
+document.getElementById('producto').addEventListener('change', e => {
+  document.getElementById('precio').value = e.target.selectedOptions[0].dataset.precio;
+});
+</script>
 <?php pie();

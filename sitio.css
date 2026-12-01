@@ -76,6 +76,16 @@ h1 { font-size: 56px; line-height: 62px; }
 .numero { width: 46px; height: 46px; border-radius: 50%; background: var(--acento); color: var(--blanco);
           display: grid; place-items: center; font-weight: 600; font-size: 18px; margin-bottom: 2px; }
 
+/* Catálogo con precios */
+.catalogo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.producto { grid-template-rows: auto auto 1fr auto; }
+.producto h3 { font-size: 20px; line-height: 26px; }
+.producto p { font-size: 15px; line-height: 24px; }
+.producto-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.precio { font: 700 22px/1 "Fraunces", Georgia, serif; color: var(--principal-oscuro); }
+.btn-pedir { padding: 8px 18px; font-size: 14px; }
+.nota-precios { text-align: center; color: var(--texto-suave); font-size: 14px; margin-top: 18px; }
+
 /* Galería */
 .filtros { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
 .filtro { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--principal); background: transparent;
@@ -133,7 +143,7 @@ h1 { font-size: 56px; line-height: 62px; }
   .collage { flex: none; width: 520px; margin: 0 auto; height: 400px; transform: scale(.85); transform-origin: top center; }
   .inicio { align-items: center; }
   .inicio-texto { align-self: stretch; }
-  .galeria { grid-template-columns: repeat(2, 1fr); }
+  .galeria, .catalogo { grid-template-columns: repeat(2, 1fr); }
   .tarjetas { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
@@ -141,7 +151,7 @@ h1 { font-size: 56px; line-height: 62px; }
   h1 { font-size: 40px; line-height: 46px; }
   h2 { font-size: 30px; line-height: 36px; }
   .collage { height: 300px; transform: scale(.62); }
-  .datos { grid-template-columns: 1fr; }
+  .datos, .catalogo { grid-template-columns: 1fr; }
   .galeria { gap: 12px; }
   .formulario { padding: 20px; }
 }
